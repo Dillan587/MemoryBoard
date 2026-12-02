@@ -26,11 +26,8 @@ This dashboard shows a preview of the price history (and change) of memory, sour
 # Had to be added since HBM had a different metric than the others (HBM showed percent share rather than usd per gb), which made the graph look like it had a squiggly line.
 mem1_prices = mem1[mem1["metric"] == "usd_per_gb"].copy()
 
-# Adds the table 
-sl.dataframe(mem1_prices, use_container_width=True)
 
-
-# Adds the graph
+# Creates graph
 fig = px.line(
     mem1_prices,
     x="date",
@@ -40,4 +37,11 @@ fig = px.line(
     title="Historical Memory Prices",
     labels={"value": "Price GB/USD", "date": "Date"}
 )
-sl.plotly_chart(fig, use_container_width=True)
+
+
+table_to_fig = sl.toggle("Switch Preview")
+
+if table_to_fig:
+    sl.dataframe(mem1_prices, use_container_width=True)
+else:
+    sl.plotly_chart(fig, use_container_width=True)

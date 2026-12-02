@@ -20,6 +20,9 @@
 
 
 
+## Dataset Cleaning
+Figure 1 showed HBM using percent share, this was filtered out due to the fact that the other types of memory used USD / GB, resulting in an unclean graph with data being compared differently.
+Figure 1 further showed unorthadox data points due to the fact the data had different series', including Keepa and Cheapest (Keepa) 
 
 
 
