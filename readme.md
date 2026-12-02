@@ -25,3 +25,4 @@
 
 # Artificial Intelligence
 1. GHCP - Corrected misspellings in the markdown
+2. GHCP - Replicating lines
