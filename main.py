@@ -267,6 +267,12 @@ The data shows us that memory prices tend to remain resilient to such events and
 ###                                                                                                                                      ###
 ############################################################################################################################################
 
+
+low_price = nand_filter.loc[nand_filter["date"] == "2023-09-01", "value"].iloc[0]
+rising_price = nand_filter.loc[nand_filter["date"] == "2026-05-01", "value"].iloc[0]
+percent_it_increased_by = ((rising_price - low_price) / low_price) * 100
+
+
 with tab_q2:
     sl.header("The present")
 
@@ -294,7 +300,7 @@ with tab_q2:
     with sl.container(border=True):
         sl.write('**"Is the memory shortage and price increase affecting other types of storage or computer components, if so, which types and to what extent?"**')
 
-    if sl.session_state.q1 == 0:
+    if sl.session_state.q2 == 0:
         sl.markdown("## Other types of storage")
         sl.markdown(f"""**Hard Disk Drives (HDDs)** - HDDs are typically never very similar to DRAM/RAM, as they're a completely different type of storage, a shortage of ram-related components may not affect HDDs as much. <br>
 However, that being the case, HDDs are also rising slightly in price due to the influx of businesses needing more storage, such as for AI.
@@ -303,16 +309,20 @@ However, that being the case, HDDs are also rising slightly in price due to the 
 Not only that, but SSDs tend to come accompanied with DRAM inside of them, used for caching data locations to improve performance, while small, a DRAM shortage will also impact SSDs in this way too.<br>
 The data gathered by [Stanford University](https://dam.stanford.edu/memory-prices.html), shows us that from 2010 to 2023, SSD prices were declining almost entirely with miniscule surges in price. 
 <br><br><br>
-However, from 2023 to 2026, the price began to increase massively. From September 2023 (at a cost of $0.03 per GB) to October 2026 (at a cost of $0.09 per GB), this shows a 200% increase in price""", unsafe_allow_html=True)
+However, from 2023 to 2026, the price began to increase massively. From September 2023 (at a cost of ${low_price:.3f} per GB) to October 2026 (at a cost of ${rising_price:.3f} per GB), this shows a {percent_it_increased_by:.1f}% increase in price.<br>
+While this may be seen as a typical price increase, or simply that there may have been a surplus of SSDs in 2023 (due to the fact it SSDs had a record level low price), the data shows the consistency of the price increase.<br>
+The price prior had never rose by such a large amount while retaining that incline for such a long period of time.
+""", unsafe_allow_html=True)
+        
         sl.plotly_chart(fig_ssd, use_container_width=True, key="q2_ssd")
 
 
-    elif sl.session_state.q1 == 1:
+    elif sl.session_state.q2 == 1:
         sl.markdown("## The lifetime")
-        sl.text(""" """)
+        sl.text(""" aa""")
 
 
-    elif sl.session_state.q1 == 2:
+    elif sl.session_state.q2 == 2:
         sl.markdown("## The conclusion")
         sl.text(""" """)
     
