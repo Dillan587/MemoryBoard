@@ -89,6 +89,38 @@ fig_raw = px.line(
 )
 
 
+
+
+# Data for the ssd paragraph
+
+nand_filter = pre_fig_clean[pre_fig_clean["category"] == "NAND"]
+
+fig_ssd = px.line(
+    nand_filter,
+    x="date",
+    y="value",
+    title="NAND (SSD) Price per GB — 2023 - 2026",
+    labels={"value": "Price (USD/GB)", "date": "Date"},
+)
+
+fig_ssd.add_vrect(
+    x0="2023-09-01",
+    x1="2026-10-01",
+    fillcolor="red",
+    opacity=0.2,
+    line_width=1,
+    annotation_text="SSD Surge (+200%)",
+    annotation_position="top left",
+)
+
+fig_ssd.update_xaxes(range=["2017-01-01", "2026-12-01"])
+
+# Added to emphasise the price increase, before this, plotly made it look like a smaller increase since the axis wasnt scaled to be comparative 
+fig_ssd.update_yaxes(range=[0, 0.14])
+
+
+
+
 # To reduce confusion when coding, I put this code into a function to keep the tab overview creation cleaner
 def graph_table_memory_prices_container():
     col1, col2 = sl.columns([1, 1])
@@ -260,11 +292,19 @@ with tab_q2:
             sl.rerun()
 
     with sl.container(border=True):
-        sl.write('**"Is the memory shortage and price increase affecting other types of storage, if so, which types and to what extent?"**')
+        sl.write('**"Is the memory shortage and price increase affecting other types of storage or computer components, if so, which types and to what extent?"**')
 
     if sl.session_state.q1 == 0:
-        sl.markdown("## The start")
-        sl.text(""" """)
+        sl.markdown("## Other types of storage")
+        sl.markdown(f"""**Hard Disk Drives (HDDs)** - HDDs are typically never very similar to DRAM/RAM, as they're a completely different type of storage, a shortage of ram-related components may not affect HDDs as much. <br>
+However, that being the case, HDDs are also rising slightly in price due to the influx of businesses needing more storage, such as for AI.
+
+**Solid State Drives (SSDs)** - SSDs on the other hand are much more similar to RAM (when compared to HDDs), due to the fact they both use silicon wafers, and are often produced by the same manufacturers as RAM (such as SK Hynix, Samsung and Micron).<br>
+Not only that, but SSDs tend to come accompanied with DRAM inside of them, used for caching data locations to improve performance, while small, a DRAM shortage will also impact SSDs in this way too.<br>
+The data gathered by [Stanford University](https://dam.stanford.edu/memory-prices.html), shows us that from 2010 to 2023, SSD prices were declining almost entirely with miniscule surges in price. 
+<br><br><br>
+However, from 2023 to 2026, the price began to increase massively. From September 2023 (at a cost of $0.03 per GB) to October 2026 (at a cost of $0.09 per GB), this shows a 200% increase in price""", unsafe_allow_html=True)
+        sl.plotly_chart(fig_ssd, use_container_width=True, key="q2_ssd")
 
 
     elif sl.session_state.q1 == 1:
