@@ -1,9 +1,6 @@
 
 
 
-
-
-
 ## Scenario
 ### 
 1. How drastically have memory prices surged in the past, and if so, how long did any surges prior last?
