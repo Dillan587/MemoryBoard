@@ -5,7 +5,7 @@
 ### 
 1. How drastically have memory prices surged in the past, and if so, how long did any surges prior last?
 2. Is the memory shortage and price increase affecting other types of storage, if so, which types and to what extent?
-3. Based on historical events, is there any pattern or indication of how long the average price inflation was, and does any data indicate an end to the current price hikes?
+3. Based on historical data, is there any pattern or indication of how long the average price inflation was, and does any data indicate an end to the current price hikes?
 
 
 
@@ -26,3 +26,4 @@ Figure 1 further showed unorthadox data points due to the fact the data had diff
 # Artificial Intelligence
 1. GHCP - Corrected misspellings in the markdown
 2. GHCP - Replicating lines
+3. Google - Remembering and sorting links I used into categories
