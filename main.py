@@ -13,6 +13,11 @@ import copy
 # Referencing the datasets
 mem1 = pd.read_csv("Datasets/memory-1.csv")
 mem2 = pd.read_csv("Datasets/memory-2.csv")
+# the phones dataset has a lot of columns, so im just getting the ones i need
+phones = pd.read_csv(
+    "Datasets/phones-1.csv",
+    usecols=["Name", "Price", "Released", "General_Device", "Memory_RAM"],
+)
 
 ############################################################################################################################################
 ###                                                                                                                                      ###
@@ -54,6 +59,32 @@ pre_fig_clean = mem1_prices[~mem1_prices["series"].isin(dont_use)].copy()
 # Sorts by date (default)
 pre_fig_clean["date"] = pd.to_datetime(pre_fig_clean["date"])
 pre_fig_clean = pre_fig_clean.sort_values("date")
+
+
+
+phones = phones[phones["General_Device"] == "Smartphones"].copy()
+
+# Convert YEAR MONTH to YEAR - USED AI FOR REGEX
+phones["year"] = pd.to_numeric(
+    phones["Released"].astype(str).str.extract(r"((?:19|20)\d{2})")[0],
+    errors="coerce",
+)
+
+# Convert price from BDT to USD (approximate) - USED AI FOR REGEX
+phones["price_bdt"] = (
+    phones["Price"].astype(str)
+    .str.extract(r"([\d,]+)")[0]
+    .str.replace(",", "", regex=False)
+)
+phones["price_bdt"] = pd.to_numeric(phones["price_bdt"], errors="coerce")
+phones["price_usd"] = phones["price_bdt"] / 124 # Conversion rate as of 04/12/2026
+
+# Ignore values that arent a real price 
+phones_clean = phones.dropna(subset=["year", "price_usd"])
+phones_clean = phones_clean[(phones_clean["year"] >= 2016) & (phones_clean["year"] <= 2026)]
+
+# Uses median price so luxury or unorthadox/lesser known or even cheaper phones dont mess up the data/graph
+phones_yearly = phones_clean.groupby("year", as_index=False)["price_usd"].median()
 
 
 
@@ -117,6 +148,25 @@ fig_ssd.update_xaxes(range=["2017-01-01", "2026-12-01"])
 
 # Added to emphasise the price increase, before this, plotly made it look like a smaller increase since the axis wasnt scaled to be comparative 
 fig_ssd.update_yaxes(range=[0, 0.14])
+
+
+
+
+fig_phones = px.line(
+    phones_yearly,
+    x="year",
+    y="price_usd",
+    markers=True,
+    title="Median Smartphone Price",
+    labels={"year": "Release Year", "price_usd": "Median Price (converted to USD)"},
+)
+
+
+
+
+
+
+
 
 
 
@@ -226,7 +276,7 @@ with tab_q1:
     # content
     if sl.session_state.q1 == 0:
         sl.markdown("## The start")
-        sl.text("""While data from that long ago may be scarce, reliable data shows us that from the very beginning (1957 - 1965), memory prices were beyond the $1,000,000,000,000 per 1 Gigabyte mark.
+        sl.text("""While data from that long ago may be scarce, reliable data shows us that from the very beginning (1957 - 1965), memory prices were beyond the $400,000,000,000 per 1 Gigabyte mark.
 Back then, the price of memory was reasonable as the technology was new, the market was small, and there was essentially no machine powerful enough to leverage such large amounts of memory.""")
 
         fig_data_for_q1 = copy.deepcopy(fig)
@@ -309,7 +359,7 @@ However, that being the case, HDDs are also rising slightly in price due to the 
 Not only that, but SSDs tend to come accompanied with DRAM inside of them, used for caching data locations to improve performance, while small, a DRAM shortage will also impact SSDs in this way too.<br>
 The data gathered by [Stanford University](https://dam.stanford.edu/memory-prices.html), shows us that from 2010 to 2023, SSD prices were declining almost entirely with miniscule surges in price. 
 <br><br><br>
-However, from 2023 to 2026, the price began to increase massively. From September 2023 (at a cost of ${low_price:.3f} per GB) to October 2026 (at a cost of ${rising_price:.3f} per GB), this shows a {percent_it_increased_by:.1f}% increase in price.<br>
+However, from 2023 to 2026, the price began to increase massively. From September 2023 (at a cost of ${low_price:.3f} per GB) to May 2026 (at a cost of ${rising_price:.3f} per GB), this shows a {percent_it_increased_by:.1f}% increase in price.<br>
 While this may be seen as a typical price increase, or simply that there may have been a surplus of SSDs in 2023 (due to the fact it SSDs had a record level low price), the data shows the consistency of the price increase.<br>
 The price prior had never rose by such a large amount while retaining that incline for such a long period of time.
 """, unsafe_allow_html=True)
@@ -318,13 +368,34 @@ The price prior had never rose by such a large amount while retaining that incli
 
 
     elif sl.session_state.q2 == 1:
-        sl.markdown("## The lifetime")
-        sl.text(""" aa""")
+        sl.markdown("## Other computer components")
+        sl.text("""""")
+        sl.markdown("""From this graph, the data shows us that phones had a declining median price from 2017 to 2019, and then a massive incline in price from 2020 to 2026.<br>
+The gradual incline to approximately 2021 wasn't random, nor was it due to the shortage of ram. In 2019-2021, ram wasn't in a massive shortage due to the fact Artificial intelligence was still gaining traction.<br>
+[Covid-19](https://counterpointresearch.com/en/insights/global-smartphone-shipments-plummet-300mn) was the biggest reason for the price hike from $137 (2019) to $201 (2021), as the [pandemic caused a huge delay in the supply chain, less factory workers, less delivery opportunities and a higher phone demand.](https://www.latentview.com/business-analytics/how-covid-19-is-affecting-the-smartphone-industry/)<br>
+Unfortunately, the price of phones continued to only rise after this, this time, due to the shortage of RAM, while the pandemic settled down, phone production returned to a semi-normal state, but the increase in data centers and need for AI from businesses caused a huge influx of ram purchasing.<br>
+from 2021 to 2026, the price went from $202 to $325.<br>
+This shows that phones were a prime example of other components/devices being affected by the RAM shortage.""", unsafe_allow_html=True)
+        sl.plotly_chart(fig_phones, use_container_width=True, key="q2_phones")
+
+        sl.markdown("""Phones were not the only component affected by the RAM shortage. Other components, such as graphics cards, laptops, and many more devices that rely on ram were affected in similar ways, for the same reasons.""")
 
 
     elif sl.session_state.q2 == 2:
         sl.markdown("## The conclusion")
-        sl.text(""" """)
+        sl.markdown("""The RAM shortage, since inception has only benefited manufacturers of RAM. The shortage was caused by a demand for ram, [from companies that deal with AI](https://pcpartsuk.co.uk/blog/why-is-ram-so-expensive-right-now-2026-memory-shortage-explained.html).<br>
+Regular consumers and startup/small businesses have been most affected by the shortage, and are stuck with abhorrent prices for RAM.<br><br>
+The shortage of ram affecting not only ram but other devices is even more detrimental to the average consumer.
+- [Students, unable to purchase laptops for school](https://www.pcmag.com/explainers/macbooks-latest-victim-memory-shortage-why-laptop-prices-rising-ram-crunch)
+- [Schools unable to purchase laptops/desktops for students](https://www.theatlantic.com/technology/2026/10/chromebook-schools-memory-shortage/689015/)
+- [Businesses unable to enhance their technology to keep up with competitors](https://wisetechysolutions.com/blog/memory-shortage-2025-small-business-guide)
+- [Gamers unable to purchase computers](https://www.msi.com/blog/memory-shortage-2025-2026-causes-impact-and-how-to-build-a-PC)
+- [Average people unable to purchase phones, laptops or any other device that they rely on daily](https://www.androidauthority.com/idc-report-smartphone-pc-shipments-2027-ram-crisis-3742430/)
+""", unsafe_allow_html=True)
+
+        sl.markdown("""The RAM shortage has been detrimental to many. RAM manufacturers prioritising AI companies, while making sense from a business standpoint, has caused massive issues for many other fields of study and the average consumer.<br>
+It was announced in Q4 2025 that [Micron was shutting down Crucial](https://investors.micron.com/news/press-release/2025/Micron-Announces-Exit-from-Crucial-Consumer-Business-12-03-2025/default.aspx), their consumer brand for RAM. This was done to prioritise AI companies, leaving consumers with both less options for RAM, and less total production of RAM.
+""", unsafe_allow_html=True)
     
 
 
@@ -338,7 +409,55 @@ The price prior had never rose by such a large amount while retaining that incli
 
 with tab_q3:
     sl.header("The future")
+    if "q2" not in sl.session_state:
+        sl.session_state.q2 = 0
+    pages = 3
+    ssq2 = sl.session_state.q2
 
+    back, current, next_ = sl.columns([1, 1, 1])
+
+    with back:
+        if sl.button("← Back", disabled=(sl.session_state.q2 == 0), key="q3_back"):
+            sl.session_state.q2 -= 1
+            sl.rerun()
+
+    with current:
+        sl.caption(f"Page {sl.session_state.q2 + 1} of {pages}")
+
+    with next_:
+        if sl.button("Next →", disabled=(sl.session_state.q2 == pages - 1), key="q3_next"):
+            sl.session_state.q2 += 1
+            sl.rerun()
+
+    with sl.container(border=True):
+        sl.write('**"Is the memory shortage and price increase affecting other types of storage or computer components, if so, which types and to what extent?"**')
+
+    if sl.session_state.q2 == 0:
+        sl.markdown("## Expectations for the future")
+        sl.markdown("""What does the future look like in a world of rising RAM prices and innevitable AI expansions?<br>
+In march 2026, Google published a blog detailing new algorithms that allow for massively reduced RAM usage while maintaining performance. [TurboQuant](https://research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression/) is one of the biggest wins that consumers have had in years.<br>
+While this may be a small adjustment though, it shows that companies know of the issues that consumers are facing, and are working towards a world where RAM won't be as big of a problem. Optimisation like this is continuing daily, another example being the [Jetson Orin Nano](https://www.jetson-ai-lab.com/tutorials/ram-optimization/), which reduces the unnessasary features of a desktop such as the desktop GUI, in place for more RAM potential.<br>
+<br>
+There are many estimates of when the RAM shortage will end:
+- [Tom's Hardware](https://www.tomshardware.com/pc-components/dram/memory-shortage-could-ease-years-earlier-than-ram-makers-claim-trendforce-says-ram-pricing-will-stabilize-in-2027-and-drop-in-2028) - 2027-2028
+- [Windows Latest](https://www.windowslatest.com/2026/11/30/ram-prices-could-be-cut-in-half-in-2028-and-even-hit-pre-ai-pricing-analysts-say-but-micron-and-sk-hynix-warn-the-shortage-isnt-ending/) - 2028+
+- [SK Hynix (through TechRadar)](https://www.techradar.com/computing/memory/supply-shortage-to-persist-through-2030-memory-crisis-could-last-until-2030-warns-sk-hynix-and-it-predicts-robots-are-coming-to-eat-your-ram-after-that) - 2030+
+<br>
+All detailing points such as new factories being built, the introduction of Chinese manufacturers, optimised ram production, and much more.<br>
+However, the TechRadar article also details points that SK Hynix pointed out, that insist that the shortage may persist after 2030 due to other factors such as the increase in robotics.
+
+""", unsafe_allow_html=True)
+
+    if sl.session_state.q2 == 1:
+        sl.markdown("## Data-backed evidence of the future")
+        sl.markdown("""The data from the Stanford graph shows a visual fluctuation of the RAM pricing in 2026, this is due to the fact that the data is collecting the cheapest data it sees.<br>
+Adjusting it to an average price looks like this:<br>
+
+        """, unsafe_allow_html=True)
+
+
+    if sl.session_state.q2 == 2:
+        sl.markdown("## The conclusion")
 
 with tab_ethics:
     sl.header("Legal, ethical and equality")

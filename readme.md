@@ -14,7 +14,7 @@
 ## Datasets
 ### Memory-1.csv - https://dam.stanford.edu/memory-prices.html
 ### Memory-2.csv - https://github.com/docyx/pc-part-dataset/blob/main/data/csv/memory.csv
-
+### Phones-1.csv - Utsho Dey. (2026). Global Mobile Phone Specifications & Prices [Dataset]. Kaggle. https://doi.org/10.34740/KAGGLE/DS/11755479 - https://www.kaggle.com/datasets/utsh0dey/global-mobile-phone-specifications-and-prices?resource=download
 
 
 ## Dataset Cleaning
