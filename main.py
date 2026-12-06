@@ -6,6 +6,7 @@ Pandas - Added for data analysis + changing
 import streamlit as sl
 import plotly.express as px
 import pandas as pd
+import numpy as np
 import copy
 
 
@@ -90,6 +91,47 @@ phones_yearly = phones_clean.groupby("year", as_index=False)["price_usd"].median
 
 
 
+
+dram_2026 = pre_fig_clean[(pre_fig_clean["category"] == "DRAM") & (pre_fig_clean["date"] >= "2026-01-01")].copy()
+dram_2026["3 month average"] = dram_2026["value"].rolling(3).mean()
+
+
+
+
+
+
+
+
+
+
+
+
+
+# https://www.cuemath.com/geometry/y-mx-b/
+# https://data.europa.eu/apps/data-visualisation-guide/trend-lines
+##### https://data36.com/linear-regression-in-python-numpy-polyfit/
+
+
+# gets prices 2022 - 2026
+dram_recent = pre_fig_clean[(pre_fig_clean["category"] == "DRAM") & (pre_fig_clean["date"] >= "2022-01-01")].copy()
+
+# Makes a trend line
+x = np.arange(len(dram_recent))
+slope, intercept = np.polyfit(x, dram_recent["value"], 1)
+
+
+# Gets the months in the next 24 months (start of it)
+dates_till_2028 = pd.date_range(start=dram_recent["date"].max(), periods=25, freq="MS")
+#Continues the trend using a line to each month
+future_x = np.arange(len(dram_recent) - 1, len(dram_recent) - 1 + len(dates_till_2028))
+# Puts the lines together for prices on graph
+prices_till_2028 = slope * future_x + intercept
+
+
+
+
+
+
 ############################################################################################################################################
 ###                                                                                                                                      ###
 ###                                                      Drawing the graphs                                                              ###
@@ -136,7 +178,7 @@ fig_ssd = px.line(
 
 fig_ssd.add_vrect(
     x0="2023-09-01",
-    x1="2026-10-01",
+    x1="2026-05-01",
     fillcolor="red",
     opacity=0.2,
     line_width=1,
@@ -163,11 +205,44 @@ fig_phones = px.line(
 
 
 
+# q3
+
+fig_2026 = px.line(
+    dram_2026,
+    x="date",
+    y=["value", "3 month average"],
+    markers=True,
+    title="DRAM price per GB (2026)",
+    labels={"value": "Price (USD/GB)", "date": "Date", "variable": "Line"},
+)
+fig_2026.update_yaxes(title_text="Price (USD/GB)")
+
+# Show general average
+avg_2026 = dram_2026["value"].mean()
+
+fig_2026.add_hline(
+    y=avg_2026,
+    line_dash="dash",
+    line_color="orange",
+    annotation_text=f"2026 avg: ${avg_2026:.2f}/GB",
+)
 
 
 
 
 
+fig_project = px.line(
+    dram_recent, x="date", y="value",
+    title="DRAM Price (2022 - 2026) to 2028",
+    labels={"date": "Date", "value": "Price (USD/GB)"},
+)
+
+# use scatter for prediction so its obvious its the projection
+fig_project.add_scatter(
+    x=dates_till_2028, y=prices_till_2028,
+    mode="lines", name="Expected: ",
+    line=dict(dash="dash", color="orange"),
+)
 
 
 
@@ -409,30 +484,30 @@ It was announced in Q4 2025 that [Micron was shutting down Crucial](https://inve
 
 with tab_q3:
     sl.header("The future")
-    if "q2" not in sl.session_state:
-        sl.session_state.q2 = 0
+    if "q3" not in sl.session_state:
+        sl.session_state.q3 = 0
     pages = 3
-    ssq2 = sl.session_state.q2
+    ssq3 = sl.session_state.q3
 
     back, current, next_ = sl.columns([1, 1, 1])
 
     with back:
-        if sl.button("← Back", disabled=(sl.session_state.q2 == 0), key="q3_back"):
-            sl.session_state.q2 -= 1
+        if sl.button("← Back", disabled=(sl.session_state.q3 == 0), key="q3_back"):
+            sl.session_state.q3 -= 1
             sl.rerun()
 
     with current:
-        sl.caption(f"Page {sl.session_state.q2 + 1} of {pages}")
+        sl.caption(f"Page {sl.session_state.q3 + 1} of {pages}")
 
     with next_:
-        if sl.button("Next →", disabled=(sl.session_state.q2 == pages - 1), key="q3_next"):
-            sl.session_state.q2 += 1
+        if sl.button("Next →", disabled=(sl.session_state.q3 == pages - 1), key="q3_next"):
+            sl.session_state.q3 += 1
             sl.rerun()
 
     with sl.container(border=True):
         sl.write('**"Is the memory shortage and price increase affecting other types of storage or computer components, if so, which types and to what extent?"**')
 
-    if sl.session_state.q2 == 0:
+    if sl.session_state.q3 == 0:
         sl.markdown("## Expectations for the future")
         sl.markdown("""What does the future look like in a world of rising RAM prices and innevitable AI expansions?<br>
 In march 2026, Google published a blog detailing new algorithms that allow for massively reduced RAM usage while maintaining performance. [TurboQuant](https://research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression/) is one of the biggest wins that consumers have had in years.<br>
@@ -448,15 +523,29 @@ However, the TechRadar article also details points that SK Hynix pointed out, th
 
 """, unsafe_allow_html=True)
 
-    if sl.session_state.q2 == 1:
+    if sl.session_state.q3 == 1:
         sl.markdown("## Data-backed evidence of the future")
         sl.markdown("""The data from the Stanford graph shows a visual fluctuation of the RAM pricing in 2026, this is due to the fact that the data is collecting the cheapest data it sees.<br>
 Adjusting it to an average price looks like this:<br>
 
         """, unsafe_allow_html=True)
+        sl.plotly_chart(fig_2026, use_container_width=True, key="q3_dram")
+        sl.markdown("""This graph, while looking moderately optimistic due to the constant dropping and rising in price, isn't showing that ram prices are flatlining, but quite the opposite.<br>
+During 2026, the data shows us that DDR3 sticks were being sold out, causing a [rise in DDR3](https://tech.yahoo.com/computing/articles/2026-ddr3-ram-over-decade-175922902.html) too, as consumers are unable to buy DDR5 and DDR4 due to lack of production, the older DDR3 sticks are being bought up, causing what looks like a general RAM fluctution.<br>
+So, what is the data showing us? The data shows that ram prices are still rising, and will continue to rise. 
+        
+        """, unsafe_allow_html=True)
+        sl.plotly_chart(fig_project, use_container_width=True, key="q3_projection")
+        sl.markdown("""So, why does the line fluctuate before the prediction but after NOV 2025? will the data continue fluctuating through 2028? is the prediction accurate?<br>
+The prediction is merely that, a prediction, there can be any number of predictions, as shown in the expectation for the future section, does that mean this prediction is wrong? Not necessarily.<br>
+The prediction continues the trend from the data collected over a long period of time, so while it may not be perfect, it may be the most accurate prediction as of now.<br>
+The data after november 2025 fluctuated due to, as aforementioned, the selling of DDR3 sticks, but also due to the also aforementioned Google TurboQuant, and a number of other AI advancements. Any number of factors can affect any estimate anybody makes, more optimisations may make the price decrease, while a whole company filing bankruptcy may also improve RAM prices, an AI breakthrough or massive investment may cause a massive increase in ram prices.<br>
+While nobody can predict the future, nor what will happen tomorrow, let alone throughout the next 2 years, the data shows us that RAM prices, will continue to increase in price at a steady pace unless change is made.<br>
 
+        
+        """, unsafe_allow_html=True)
 
-    if sl.session_state.q2 == 2:
+    if sl.session_state.q3 == 2:
         sl.markdown("## The conclusion")
 
 with tab_ethics:
