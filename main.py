@@ -1,8 +1,10 @@
-"""
-Streamlit - Added to create dashboard
-Plotly - Added to assist with making graphs and charts easier to add, control and change
-Pandas - Added for data analysis + changing
-"""
+
+# Streamlit - Added to create dashboard
+# Plotly - Added to assist with making graphs and charts easier to add, control and change
+# Pandas - Added for data analysis + changing
+# Numpy - Easier math & graphing
+# Copy - Enabled me to copy graphs so I didnt need to repeat code
+
 import streamlit as sl
 import plotly.express as px
 import pandas as pd
@@ -13,7 +15,6 @@ import copy
 
 # Referencing the datasets
 mem1 = pd.read_csv("Datasets/memory-1.csv")
-mem2 = pd.read_csv("Datasets/memory-2.csv")
 # the phones dataset has a lot of columns, so im just getting the ones i need
 phones = pd.read_csv(
     "Datasets/phones-1.csv",
@@ -89,29 +90,8 @@ phones_yearly = phones_clean.groupby("year", as_index=False)["price_usd"].median
 
 
 
-
-
-
 dram_2026 = pre_fig_clean[(pre_fig_clean["category"] == "DRAM") & (pre_fig_clean["date"] >= "2026-01-01")].copy()
 dram_2026["3 month average"] = dram_2026["value"].rolling(3).mean()
-
-
-
-
-
-
-
-
-
-
-
-
-
-# https://www.cuemath.com/geometry/y-mx-b/
-# https://data.europa.eu/apps/data-visualisation-guide/trend-lines
-##### https://data36.com/linear-regression-in-python-numpy-polyfit/
-
-# https://www.datacamp.com/tutorial/r-squared
 
 
 # gets prices 2022 - 2026
@@ -307,10 +287,6 @@ def evidence_of_interest():
     - **[JP Morgan Global Research](https://www.jpmorgan.com/insights/global-research/artificial-intelligence/dram-memory-shortage-from-ai)** — JP Morgan Global Research explores the effects of memory price increases.
     """)
 
-
-
-#if sl.button("Why is this topic important? →", type="secondary"):
-#    evidence_of_interest()
 
 
 
@@ -780,16 +756,3 @@ Streamlit. (2024). Fundamental concepts - streamlit docs. Streamlit.Io. https://
 ``` 
     """, unsafe_allow_html=True)
 
-
-
-#     with sl.expander("References - Datasets"):
-#         sl.markdown("""
-# Dey, U. (2026, August 23). Global mobile phone specifications & prices. Kaggledatasets. https://www.kaggle.com/datasets/utsh0dey/global-mobile-phone-specifications-and-prices
-# Shim, D. (2024). Memory prices. Stanford DAM. https://dam.stanford.edu/memory-prices.html
-# """)
-
-
-
-
-
-#https://github.com/docyx/pc-part-dataset/blob/main/data/csv/memory.csv
