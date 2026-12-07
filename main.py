@@ -276,6 +276,8 @@ tab_overview, tab_q1, tab_q2, tab_q3, tab_ethics, tab_references = sl.tabs([
 
 with tab_overview:
     sl.header("Overview")
+
+    
     graph_table_memory_prices_container()
 
 @sl.dialog("Why is rising costs an issue, and who for?")
@@ -755,4 +757,33 @@ Numpy. (2024). NumPy. Numpy.Org. https://numpy.org/
 Streamlit. (2024). Fundamental concepts - streamlit docs. Streamlit.Io. https://docs.streamlit.io/get-started/fundamentals
 ``` 
     """, unsafe_allow_html=True)
+
+    sl.subheader("Artificial Intelligence")
+    sl.markdown("""I used Generative AI to: 
+- Autocomplete lines of code such as basic human text or repetetive lines of code
+- Brainstorm ideas such as topics I might be able to add
+- Proof-read the project to ensure accuracy and assignment-based viability
+- Help me finding websites and sources of information for topics I wrote about
+- Understand errors code may give
+
+All work completed is my own.
+No code was copy and pasted from any AI tool, any "code" generated was repetetive code that I had already written, or given in a guided way with full explaination, and written by me, using the appropriate documentation such as Streamlit Docs.
+The autocomplete tool was Visual Studio Code's default AI tool, Github Copilot. The chatbot was not used once throughout the project, and I did not accept any answers for a majority of the time. Examples where I allowed autocomplete to assist would look like the following:
+```
+sl.subheader("Best catfood")
+sl.markdown('''Text
+More Text
+Even More Text
+''')
+
+
+sl.subheader("Why cats are great")
+sl.markdown('''Different text
+More Different Text
+Even More Different Text
+''')
+```
+In situations like this, the code is simply repeating, as such, I click the `Tab` key to autocomplete the next `sl.subheader` or `sl.markdown` line.
+
+""", unsafe_allow_html=True)
 
