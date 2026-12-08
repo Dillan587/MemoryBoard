@@ -1,26 +1,14 @@
-
-# Streamlit - Added to create dashboard
-# Plotly - Added to assist with making graphs and charts easier to add, control and change
-# Pandas - Added for data analysis + changing
-# Numpy - Easier math & graphing
-# Copy - Enabled me to copy graphs so I didnt need to repeat code
-
 import streamlit as sl
-import plotly.express as px
-import pandas as pd
-import numpy as np
-import copy
 
 
+# Import tabs from files for code readability enhancement
+from tabs.past import page_info as pipa
+from tabs.future import page_info as pifu
+from tabs.present import page_info as pipr
+from tabs.ethics import page_info as pie
+from tabs.references import page_info as pir
 
-# Import pages from files for code readability enhancement
-from pages.past import page_info as pipa
-from pages.future import page_info as pifu
-from pages.present import page_info as pipr
-from pages.ethics import page_info as pie
-from pages.references import page_info as pir
-
-from config import mem1, phones
+from config import phones
 from graphs import (
     overview_graph_table,
     phone_graphing,
