@@ -32,8 +32,8 @@ python -m streamlit run main.py
 ```
 
 ### Browser-codeless Steps
-Open [Saving This For The Link When I Upload](https://meow.iLikeCats.com)
+Open [Streamlit Cloud](https://dashboard-lta.streamlit.app/)
 
 
 ### Github
-Link: [Saving This For The Link When I Upload](https://meow.iLikeCats.com)
+Link: [Github Repository](https://github.com/Dillan587/MemoryBoard)
