@@ -60,6 +60,9 @@ The prediction is merely that, a prediction, there can be any number of predicti
 The prediction continues the trend from the data collected over a long period of time, so while it may not be perfect, it may be the most accurate prediction as of now.<br>
 The data after november 2025 fluctuated due to, as aforementioned, the selling of DDR3 sticks, but also due to the also aforementioned Google TurboQuant, and a number of other AI advancements. Any number of factors can affect any estimate anybody makes, more optimisations may make the price decrease, while a whole company filing bankruptcy may also improve RAM prices, an AI breakthrough or massive investment may cause a massive increase in ram prices.<br>
 While nobody can predict the future, nor what will happen tomorrow, let alone throughout the next 2 years, the data shows us that RAM prices, will continue to increase in price at a steady pace unless change is made.<br>
+Linear regression was the model I used for this prediction. Compared to other models such as polynomial regression or exponential regression, linear regression would be the best (tame) fit for the data,<br>
+Linear regression is a simple model and shows a general trend using the price history, polynomial is much more complex, and would most likely become too unrealistic.<br>
+Exponential regression might become too extreme due to the recent surges, the constant spikes and dips in the data might cause an overfit, while linear regression is simply meant as a steady baseline.
 
         
         """, unsafe_allow_html=True)
