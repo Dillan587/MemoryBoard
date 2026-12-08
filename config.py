@@ -3,7 +3,6 @@ import streamlit as sl
 
 
 
-
 @sl.cache_data
 def datasets_caching():
     mem1 = pd.read_csv("Datasets/memory-1.csv")
@@ -14,19 +13,10 @@ def datasets_caching():
     )
     return mem1, phones
 
+
 mem1, phones = datasets_caching()
 
 dont_use = ["DDR3 (Keepa)", "DDR4 (Keepa)", "DDR5 (Keepa)"]
-
-
-
-
-
-
-
-
-
-
 
 
 

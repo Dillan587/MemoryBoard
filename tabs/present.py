@@ -1,6 +1,3 @@
-
-
-
 def page_info(sl, fig_ssd, fig_phones, nand_filter):
 
     low_price = nand_filter.loc[nand_filter["date"] == "2023-09-01", "value"].iloc[0]

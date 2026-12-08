@@ -6,12 +6,6 @@ import streamlit as sl
 from config import mem1, phones, dont_use
 
 
-############################################################################################################################################
-###                                                                                                                                      ###
-###                                                             Setup For Graphs                                                         ###
-###                                                                                                                                      ###
-############################################################################################################################################
-
 
 # Had to be added since HBM had a different metric than the others (HBM showed percent share rather than usd per gb), which made the graph look like it had a squiggly line.
 mem1_prices = mem1[mem1["metric"] == "usd_per_gb"].copy()
@@ -23,9 +17,6 @@ other_memory_filter_out = mem1_prices[~mem1_prices["series"].isin(dont_use)].cop
 # Sorts by date (default)
 other_memory_filter_out["date"] = pd.to_datetime(other_memory_filter_out["date"])
 other_memory_filter_out = other_memory_filter_out.sort_values("date")
-
-
-
 
 
 
@@ -81,9 +72,6 @@ def overview_graph_table():
 
 
 
-
-
-
 @sl.cache_data
 def phone_graphing(phones):
     phones = phones[phones["General_Device"] == "Smartphones"].copy()
@@ -120,8 +108,6 @@ def phone_graphing(phones):
     )
 
     return phone_price_graph
-
-
 
 
 
@@ -189,6 +175,7 @@ def making_price_projection():
     )
 
     return projection_future_graph, slope, r2
+
 
 
 @sl.cache_data

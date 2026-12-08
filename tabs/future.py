@@ -1,6 +1,3 @@
-
-
-
 def page_info(sl, _3ma_future_graph, projection_future_graph, slope, r2):
     sl.header("The future")
     if "q3" not in sl.session_state:
