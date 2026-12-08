@@ -1,7 +1,11 @@
 
 
 
-def page_info(sl, fig_ssd, fig_phones, low_price, rising_price, percent_it_increased_by):
+def page_info(sl, fig_ssd, fig_phones, nand_filter):
+
+    low_price = nand_filter.loc[nand_filter["date"] == "2023-09-01", "value"].iloc[0]
+    rising_price = nand_filter.loc[nand_filter["date"] == "2026-05-01", "value"].iloc[0]
+    percent_it_increased_by = ((rising_price - low_price) / low_price) * 100
     sl.header("The present")
     if "q2" not in sl.session_state:
         sl.session_state.q2 = 0
