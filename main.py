@@ -188,7 +188,6 @@ fig_phones = px.line(
 
 
 # q3
-
 fig_2026 = px.line(
     dram_2026,
     x="date",
@@ -211,8 +210,6 @@ fig_2026.add_hline(
 
 
 
-
-
 fig_project = px.line(
     dram_recent, x="date", y="value",
     title="DRAM Price (2022 - 2026) to 2028",
@@ -225,6 +222,8 @@ fig_project.add_scatter(
     mode="lines", name="Expected: ",
     line=dict(dash="dash", color="orange"),
 )
+
+
 
 
 
@@ -246,8 +245,6 @@ def graph_table_memory_prices_container():
             sl.plotly_chart(fig_raw, use_container_width=True)
     else:
         sl.dataframe(pre_fig_clean, use_container_width=True)
-
-
 
 
 
@@ -276,7 +273,50 @@ tab_overview, tab_q1, tab_q2, tab_q3, tab_ethics, tab_references = sl.tabs([
 
 with tab_overview:
     sl.header("Overview")
+    sl.markdown("""Scenario:
+Memory prices are possibly the most imortant part of the modern technology world, in recent times, modules have become so expensive, even small businesses are struggling to keep up with the larger "tech-giants".
+In the past, memory has been expensive, however, the price has not been as high as it is now for a long time.
+This project aims to explore the past trends of memory prices, the current state and project a possible future price of memory.
+While the prediction may not be perfect, the primary goal of the project is to ensure everyone has an understanding of the current prices of memory, understand its volitility, importance and gain a general understanding of its possible future.
 
+## Objectives
+This will be done by exploring the following questions:
+- How drastically have memory prices surged in the past? If there were surges, how long did they last?
+- Is the memory shortage and price increase affecting other types of storage or computer components, if so, which types and to what extent?
+- Based on historical data, is there any pattern or indication of how long the average price inflation was, and does any data indicate an end to the current price hikes?
+
+## Functional Requirements
+- Clean Data - Data must be cleaned, filtered and readable.
+- Graph Interactivity - The graphs must be interactable to ensure accuracy and ease of use.
+- Toggles - Including toggling, users can see both raw and cleaned data, ensuring the data is presentable for any neccessary use.
+- Accurate, factual and reliable data/references - There must be a references list to ensure accurate data and transparency.
+
+## Non-Functional Requirements
+- Acessibility - The dashboard must fully utilise Streamlits accessibility features, such as screen readers, keyboard navigation and more.
+- Performance - The dashboard must remain fast, such as pre-loading data and graphs.
+- Reproducability - The dashboard will remain open-source with all data and code provided.
+- Legal and ethical compliance - The dashboard, data and code must remain within legal and ethical boundaries (by UK law).
+
+## Criteria
+The objectives will be accomplished by analysing, cleaning and projecting data. So, how will each objective be accomplished?
+- How drastically have memory prices surged in the past? If there were surges, how long did they last?
+1. Analyse historical data, clean the data and graph it out.
+2. Elaborate on past trends, surges or declines, as well as their duration.
+
+- Is the memory shortage and price increase affecting other types of storage or computer components, if so, which types and to what extent?
+1. Analyse historical data, clean the data and graph it out.
+2. Elaborate on different types of components and their similarity or relation to memory.
+3. Elaborate on the effects of the memory shortage using data-backed evidence (graphs and references).
+4. Show and explain who, what and how the shortage is affecting, such as students, businesses and schools.
+
+- Based on historical data, is there any pattern or indication of how long the average price inflation was, and does any data indicate an end to the current price hikes?
+1. Elaborate on the current situation of memory and anything that may be helping to improve its prices.
+2. Show third party estimates.
+3. Analyse recent-past data, clean it and graph it.
+4. Project a future possible price of memory using the analysed data using a linear regression model.
+5. Conclude the findings.
+
+""", unsafe_allow_html=True)
     
     graph_table_memory_prices_container()
 
@@ -611,19 +651,17 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
-While the dataset is licensed under the MIT license, the dataset shows that the data was collected from [mobiledokan](mobiledokan.co).<br>
+While the dataset is licensed under the MIT license, the dataset shows that the data was collected from [mobiledokan](https://www.mobiledokan.co/).<br>
 Mobiledokan has no clear rules of data scraping, leaving the datasets ethical and legal method of collection in question. Following this discovery, I ensured no personal data was amongst the data, and decided to use the dataset, verifying its accuracy through personally checking accuracy with the linked site, as well as other sources such as [GSMArena](https://www.gsmarena.com/) and [Counterpoint Research](https://www.counterpointresearch.com/).<br>
-""")
+""", unsafe_allow_html=True)
     
     with sl.expander("Memory Equality"):
         sl.subheader("Memory Pricing Equality")
         sl.markdown("""The pricing of memory has shown to become exponentially more expensive as time goes on, the data shows this and that it will continue to rise.<br>
 The present tab shows articles that detail the inequality of this shortage. Students, gamers, smaller companies, startups, schools and even the average personal, all struggling or unable to purchase devices due to the price, while AI companies, and bigger companies getting preferential treatment, shown through Micron shutting down Cruicial.<br>
-The inequality stems from the RAM price increase, but its not just the price increases that make this entire situation unfair, but the manufacturing companies prioritising AI companies, while everyone else is left struggling to find any relatively acceptable deal.
+The inequality stems from the RAM price increase, but its not just the price increases that make this entire situation unfair, but the manufacturing companies prioritising AI companies, while everyone else is left struggling to find any relatively acceptable deal.<br>
 """, unsafe_allow_html=True)
-        sl.subheader("Memory Pricing Equality")
-        sl.markdown("""The pricing of memory has shown to become exponentially more expensive as time goes on, the data shows this and that it will continue to rise.<br>
-        """)
+
 
     with sl.expander("Uk Legality"):
         sl.subheader("GDPR and Data Protection")
@@ -766,9 +804,11 @@ Streamlit. (2024). Fundamental concepts - streamlit docs. Streamlit.Io. https://
 - Help me finding websites and sources of information for topics I wrote about
 - Understand errors code may give
 
-All work completed is my own.
-No code was copy and pasted from any AI tool, any "code" generated was repetetive code that I had already written, or given in a guided way with full explaination, and written by me, using the appropriate documentation such as Streamlit Docs.
-The autocomplete tool was Visual Studio Code's default AI tool, Github Copilot. The chatbot was not used once throughout the project, and I did not accept any answers for a majority of the time. Examples where I allowed autocomplete to assist would look like the following:
+All work completed is my own.<br>
+No code was copy and pasted from any AI tool (with the exception of Regular Expressions), any "code" generated was repetetive code that I had already written, or given in a guided way with full explaination, and written by me, using the appropriate documentation such as Streamlit Docs.<br>
+Artificial intelligence was also used to assist with Regular Expressions as they are a complex topic which Google often fails to perfectly assist. Example:
+`r"((?:19|20)\d{2})"`<br>
+The autocomplete tool was Visual Studio Code's default AI tool, Github Copilot. The chatbot was not used once throughout the project, and I did not accept any answers for a majority of the time. Examples where I allowed autocomplete to assist would look like the following:<br>
 ```
 sl.subheader("Best catfood")
 sl.markdown('''Text
