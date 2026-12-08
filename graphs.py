@@ -30,8 +30,9 @@ other_memory_filter_out = other_memory_filter_out.sort_values("date")
 
 
 
-
-def overview_graph_table():
+# had to separate the graph building so they can be cached
+@sl.cache_data
+def build_overview_graphs():
     original_memory_graph = px.line(
         other_memory_filter_out,
         x="date",
@@ -41,8 +42,6 @@ def overview_graph_table():
         title="Historical Memory Prices (Cleaned)",
         labels={"value": "Price (USD/GB)", "date": "Date"},
     )
-
-    # Raw graph
     original_memory_graph_raw = px.line(
         mem1,
         x="date",
@@ -52,9 +51,11 @@ def overview_graph_table():
         title="Historical Memory Prices (Raw)",
         labels={"value": "Value (All series)", "date": "Date"},
     )
+    return original_memory_graph, original_memory_graph_raw
 
 
-
+def overview_graph_table():
+    original_memory_graph, original_memory_graph_raw = build_overview_graphs()
 
     col1, col2 = sl.columns([1, 1])
     
@@ -73,12 +74,17 @@ def overview_graph_table():
     else:
         sl.dataframe(other_memory_filter_out, use_container_width=True)
 
+
     return original_memory_graph, original_memory_graph_raw
 
 
 
 
 
+
+
+
+@sl.cache_data
 def phone_graphing(phones):
     phones = phones[phones["General_Device"] == "Smartphones"].copy()
 
@@ -121,7 +127,7 @@ def phone_graphing(phones):
 
 
 
-
+@sl.cache_data
 def rolling_3ma_drawing():
     dram_2026 = other_memory_filter_out[(other_memory_filter_out["category"] == "DRAM") & (other_memory_filter_out["date"] >= "2026-01-01")].copy()
     dram_2026["3 month average"] = dram_2026["value"].rolling(3).mean()
@@ -152,7 +158,7 @@ def rolling_3ma_drawing():
 
 
 
-
+@sl.cache_data
 def making_price_projection():
     projection_timeline = other_memory_filter_out[(other_memory_filter_out["category"] == "DRAM") & (other_memory_filter_out["date"] >= "2022-01-01")].copy()
 
@@ -185,7 +191,7 @@ def making_price_projection():
     return projection_future_graph, slope, r2
 
 
-
+@sl.cache_data
 def ssd_graphing():
     nand_filter = other_memory_filter_out[other_memory_filter_out["category"] == "NAND"]
 
