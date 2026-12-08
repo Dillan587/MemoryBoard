@@ -12,7 +12,9 @@ def datasets_caching():
         "Datasets/phones-1.csv",
         usecols=["Name", "Price", "Released", "General_Device", "Memory_RAM"],
     )
+    return mem1, phones
 
+mem1, phones = datasets_caching()
 
 dont_use = ["DDR3 (Keepa)", "DDR4 (Keepa)", "DDR5 (Keepa)"]
 
