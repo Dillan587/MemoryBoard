@@ -50,6 +50,10 @@ with tab_overview:
     sl.markdown(scenario, unsafe_allow_html=True)
     
     original_memory_graph, _ = overview_graph_table()
+    sl.caption(
+        ":material/info: Data cleaning",
+        help="- Excluded overlapping series\n- Removed HBM's percent share in price column\n- Converted date to a datetime object and sorted using date (by default)",
+    )
 
 
 

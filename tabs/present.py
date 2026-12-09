@@ -1,4 +1,4 @@
-def page_info(sl, fig_ssd, fig_phones, nand_filter):
+def page_info(sl, ssd_present_graph, phone_present_graph, nand_filter):
 
     low_price = nand_filter.loc[nand_filter["date"] == "2023-09-01", "value"].iloc[0]
     rising_price = nand_filter.loc[nand_filter["date"] == "2026-05-01", "value"].iloc[0]
@@ -8,8 +8,6 @@ def page_info(sl, fig_ssd, fig_phones, nand_filter):
         sl.session_state.q2 = 0
 
     pages = 3
-    ssq2 = sl.session_state.q2
-
     back, current, next_ = sl.columns([1, 1, 1])
 
     with back:
@@ -42,7 +40,11 @@ While this may be seen as a typical price increase, or simply that there may hav
 The price prior had never rose by such a large amount while retaining that incline for such a long period of time.
 """, unsafe_allow_html=True)
         
-        sl.plotly_chart(fig_ssd, use_container_width=True, key="q2_ssd")
+        sl.plotly_chart(ssd_present_graph, use_container_width=True, key="q2_ssd")
+        sl.caption(
+                ":material/info: Data cleaning",
+                help="- Same as Overview graph\n- Filtered to only see SSD rows\n- Axis scaling so it doesn't seem so insignificant\n- Calculated exact values from the data for perfect accuracy",
+            )
 
 
     elif sl.session_state.q2 == 1:
@@ -54,7 +56,7 @@ The gradual incline to approximately 2021 wasn't random, nor was it due to the s
 Unfortunately, the price of phones continued to only rise after this, this time, due to the shortage of RAM, while the pandemic settled down, phone production returned to a semi-normal state, but the increase in data centers and need for AI from businesses caused a huge influx of ram purchasing.<br>
 from 2021 to 2026, the price went from $202 to $325.<br>
 This shows that phones were a prime example of other components/devices being affected by the RAM shortage.""", unsafe_allow_html=True)
-        sl.plotly_chart(fig_phones, use_container_width=True, key="q2_phones")
+        sl.plotly_chart(phone_present_graph, use_container_width=True, key="q2_phones")
 
         sl.markdown("""Phones were not the only component affected by the RAM shortage. Other components, such as graphics cards, laptops, and many more devices that rely on ram were affected in similar ways, for the same reasons.""")
 

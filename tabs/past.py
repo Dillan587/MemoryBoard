@@ -10,7 +10,6 @@ def page_info(tab_q1, sl, fig):
         sl.session_state.q1 = 0
 
     pages = 3
-    ssq1 = sl.session_state.q1
 
 
 
