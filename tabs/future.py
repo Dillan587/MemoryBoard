@@ -46,12 +46,20 @@ Adjusting it to an average price looks like this:<br>
 
         """, unsafe_allow_html=True)
         sl.plotly_chart(_3ma_future_graph, use_container_width=True, key="q3_dram")
+        sl.caption(
+                ":material/info: Data cleaning",
+                help="- Continued from Overview graph\n- Filtered to only use DRAM from 2026 and beyond\n- Added a 3 month rolling average to smoothen ddr3 data",
+            )
         sl.markdown("""This graph, while looking moderately optimistic due to the constant dropping and rising in price, isn't showing that ram prices are flatlining, but quite the opposite.<br>
 During 2026, the data shows us that DDR3 sticks were being sold out, causing a [rise in DDR3](https://tech.yahoo.com/computing/articles/2026-ddr3-ram-over-decade-175922902.html) too, as consumers are unable to buy DDR5 and DDR4 due to lack of production, the older DDR3 sticks are being bought up, causing what looks like a general RAM fluctution.<br>
 So, what is the data showing us? The data shows that ram prices are still rising, and will continue to rise. 
         
         """, unsafe_allow_html=True)
         sl.plotly_chart(projection_future_graph, use_container_width=True, key="q3_projection")
+        sl.caption(
+                        ":material/info: Data cleaning",
+                        help="- Continued from Overview graph\n- Filtered to only use DRAM from 2022 and beyond (since using anything before might not represent the current market)\n- Indexed rows to fit linear regression (using 24 months, into late 2028, calculated R² and slope to predict future values)",
+                    )
         sl.markdown("""So, why does the line fluctuate before the prediction but after NOV 2025? will the data continue fluctuating through 2028? is the prediction accurate?<br>
 The prediction is merely that, a prediction, there can be any number of predictions, as shown in the expectation for the future section, does that mean this prediction is wrong? Not necessarily.<br>
 The prediction continues the trend from the data collected over a long period of time, so while it may not be perfect, it may be the most accurate prediction as of now.<br>

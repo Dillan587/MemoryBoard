@@ -57,6 +57,10 @@ Unfortunately, the price of phones continued to only rise after this, this time,
 from 2021 to 2026, the price went from $202 to $325.<br>
 This shows that phones were a prime example of other components/devices being affected by the RAM shortage.""", unsafe_allow_html=True)
         sl.plotly_chart(phone_present_graph, use_container_width=True, key="q2_phones")
+        sl.caption(
+                ":material/info: Data cleaning",
+                help="- Used usecols to select the required columns (instead of all 168)\n- Filtered out devices that arent phones\n- Extracted years using regex to avoid static extraction issues\n- Extracted price and converted to USD\n- Ignored missing values and less useful years\n- Calculated the median price per year so super expensive phones such as foldables didnt affect the budget phones (for example)\n\nNOTE: The prices may seem low, this is due to factors such as budget phones & a conversion of currency occuring, this doesn't affect anything. The graph and data is to show a general trend and general price increase/decrease, not to scientifically work with exact values.",
+            )
 
         sl.markdown("""Phones were not the only component affected by the RAM shortage. Other components, such as graphics cards, laptops, and many more devices that rely on ram were affected in similar ways, for the same reasons.""")
 
