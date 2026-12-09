@@ -1,19 +1,26 @@
 import streamlit as sl
 
 
+
+
 def page_info():
     sl.header("References")
+
     sl.markdown("""This page contains all of the references, media, information and data used in this project.
 While it does include all data mentioned, and any evidence of any claim made, I have also included sources of information around the project itself such as tools I used to create the website, as well as datasets, other articles similar to this project (i.e. other articles about shortage timeline expectations) and much more.
 The references use APA 7th edition, and were compiled using [MyBib](https://www.mybib.com/).
     
 """, unsafe_allow_html=True)
+    
     sl.subheader("Datasets")
+
     sl.markdown("""```
 Dey, U. (2026, August 23). Global mobile phone specifications & prices. Kaggledatasets. https://www.kaggle.com/datasets/utsh0dey/global-mobile-phone-specifications-and-prices
 Shim, D. (2024). Memory prices. Stanford DAM. https://dam.stanford.edu/memory-prices.html
 ```    """, unsafe_allow_html=True)
+    
     sl.subheader("Evidence-based articles")
+
     sl.markdown("""**Memory itself**
 ```
 Hunt, C. (2026, June 17). It’s 2026, DDR3 RAM is over a decade old, and the prices are still bizarrely high. Yahoo Tech. https://www.windowscentral.com/hardware/windows-11-ddr3-ram-prices-2026
@@ -72,7 +79,10 @@ Streamlit. (2024). Fundamental concepts - streamlit docs. Streamlit.Io. https://
 ``` 
     """, unsafe_allow_html=True)
 
+
+
     sl.subheader("Artificial Intelligence")
+    
     sl.markdown("""I used Generative AI to: 
 - Autocomplete lines of code such as basic human text or repetetive lines of code
 - Brainstorm ideas such as topics I might be able to add

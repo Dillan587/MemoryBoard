@@ -10,8 +10,13 @@ def page_info():
 That dataset was subsequently removed and not used. The dataset that was used (for memory) was sourced from [Stanford University](https://dam.stanford.edu/memory-prices.html)<br>
 The use of the Stanford dataset is completely legal, ethical and in line with the [Copyright, Designs and Patents Act 1988, Section 29 and 29A legislation](https://www.legislation.gov.uk/ukpga/1988/48/section/29A).
     """, unsafe_allow_html=True)
+
+
+
     with sl.expander("Standford"):
+
         sl.subheader("Terms of use")
+
         sl.markdown(f"""```
 In consideration for your agreement to the terms and conditions contained here, 
 Stanford grants you a personal, non-exclusive, non-transferable license to access and use the Sites. 
@@ -21,6 +26,7 @@ The burden of determining that use of any information, software or any other con
 Quoted from [Stanford University Terms of Service](https://www.stanford.edu/terms) - "Permission to Use Materials"
         """)
         sl.subheader("Data Source Legality")
+
         sl.markdown(f"""
 Stanford University lists their sources, reliability and tracking details on their website. All quoted below.
 ```
@@ -40,8 +46,14 @@ Industry-analyst estimates — TrendForce and SemiAnalysis (HBM has no public sp
 ```
 """)
 
-    with sl.expander("Phone Dataset"):#
+
+
+
+
+    with sl.expander("Phone Dataset"):
+
         sl.subheader("Data collection sourcing")
+
         sl.markdown(f"""The phone dataset was sourced from [Kaggle](https://www.kaggle.com/datasets/utsh0dey/global-mobile-phone-specifications-and-prices)
 The dataset was sourced and collected using the methods quoted below
 ```
@@ -55,6 +67,7 @@ Nested and irregular specifications were structurally flattened into a unified s
 ```
 """)
         sl.subheader("Licensing and terms of use")
+
         sl.markdown("""The dataset is licensed under the [MIT License](https://www.mit.edu/~amini/LICENSE.md)
 ```
 # Released under MIT License
@@ -72,17 +85,29 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 While the dataset is licensed under the MIT license, the dataset shows that the data was collected from [mobiledokan](https://www.mobiledokan.co/).<br>
 Mobiledokan has no clear rules of data scraping, leaving the datasets ethical and legal method of collection in question. Following this discovery, I ensured no personal data was amongst the data, and decided to use the dataset, verifying its accuracy through personally checking accuracy with the linked site, as well as other sources such as [GSMArena](https://www.gsmarena.com/) and [Counterpoint Research](https://www.counterpointresearch.com/).<br>
 """, unsafe_allow_html=True)
+
+
+
+
+
+        
     
     with sl.expander("Memory Equality"):
+
         sl.subheader("Memory Pricing Equality")
+
         sl.markdown("""The pricing of memory has shown to become exponentially more expensive as time goes on, the data shows this and that it will continue to rise.<br>
 The present tab shows articles that detail the inequality of this shortage. Students, gamers, smaller companies, startups, schools and even the average personal, all struggling or unable to purchase devices due to the price, while AI companies, and bigger companies getting preferential treatment, shown through Micron shutting down Cruicial.<br>
 The inequality stems from the RAM price increase, but its not just the price increases that make this entire situation unfair, but the manufacturing companies prioritising AI companies, while everyone else is left struggling to find any relatively acceptable deal.<br>
 """, unsafe_allow_html=True)
 
 
+
+
     with sl.expander("Uk Legality"):
+
         sl.subheader("GDPR and Data Protection")
+
         sl.markdown("""The [Data Protection Legislation](https://www.gov.uk/data-protection), and [General Data Protection Regulation](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/) was followed in line with its requirements:
 ```
 Anyone responsible for using personal data must make sure the information is:
@@ -115,9 +140,14 @@ The lack of personal data used means that this legislation was not applicable. T
 
         """, unsafe_allow_html=True)
 
+
+
         
+
     with sl.expander("Equality, diversity, representation and bias"):
+
         sl.subheader("Datasets")
+        
         sl.markdown("""**Differing Sources**<br>
 Both datasets used were sourced from differing locations around the world.<br>
 **Stanford Dataset** - Sourced from mostly the United States of America<br>
